@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>JASUNN Growth Solutions — Partner Profit &amp; Referral Calculator</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } }
+        };
+
+        /* Logo fallback defined early so the onerror handler always exists */
+        const LOGO_CANDIDATES = ['logo.png', 'logo.jpg', 'logo.jpeg'];
+        let logoAttemptIndex = 0;
+        function handleLogoFallback(imgEl) {
+            logoAttemptIndex++;
+            if (logoAttemptIndex < LOGO_CANDIDATES.length) {
+                imgEl.src = LOGO_CANDIDATES[logoAttemptIndex];
+            } else {
+                imgEl.classList.add('hidden');
+                const fb = document.getElementById('companyLogoFallback');
+                if (fb) fb.classList.remove('hidden');
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+        }
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type=number] { -moz-appearance: textfield; }
+
+        input[type=range] { -webkit-appearance: none; background: transparent; }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 18px; width: 18px; border-radius: 50%;
+            background: #059669; border: 2px solid #ffffff;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+            cursor: pointer; margin-top: -6px;
+            transition: transform 0.1s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.1); }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%; height: 6px; cursor: pointer;
+            background: #e2e8f0; border-radius: 999px;
+        }
+        input[type=range]:disabled::-webkit-slider-thumb { background: #cbd5e1; cursor: not-allowed; }
+
+        @media print {
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            body {
+                background: #ffffff !important;
+                height: auto !important;
+                min-height: auto !important;
+                overflow: visible !important;
+            }
+            .no-print { display: none !important; }
+            header, footer { padding-left: 0 !important; padding-right: 0 !important; }
+            main {
+                display: block !important;
+                max-width: 100% !important;
+                padding: 12px 0 !important;
+                overflow: visible !important;
+                height: auto !important;
+            }
+            section {
+                box-shadow: none !important;
+                border-color: #cbd5e1 !important;
+                margin-bottom: 12px !important;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen lg:h-screen lg:overflow-hidden flex flex-col justify-between selection:bg-emerald-100 selection:text-emerald-900">
+
+    <!-- ============ HEADER ============ -->
+    <header class="bg-white border-b border-slate-200/90 px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-white border border-slate-200/90 shadow-sm flex items-center justify-center overflow-hidden shrink-0">
+                <img id="companyLogoImg" src="logo.png" alt="JASUNN Growth Solutions Logo"
+                     class="w-full h-full object-contain p-1" onerror="handleLogoFallback(this)">
+                <div id="companyLogoFallback" class="hidden w-full h-full bg-gradient-to-br from-slate-900 to-slate-800 text-white flex items-center justify-center">
+                    <span class="text-xs font-extrabold tracking-tighter text-emerald-400">JG</span>
+                </div>
+            </div>
+
+            <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                    <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 truncate">JASUNN Growth Solutions</h1>
+                    <span class="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80 shrink-0">
+                        <svg class="w-2.5 h-2.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                        Verified Partner Ledger
+                    </span>
+                </div>
+                <p class="text-[11px] text-slate-500 truncate mt-0.5">
+                    <span class="sm:hidden">Post-GST Profit Split • By Harshdeep</span>
+                    <span class="hidden sm:inline">Transparent Post-GST &amp; Net Profit Split Calculator • Prepared by Harshdeep</span>
+                </p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <span class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200/80">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                GST: 18% Fixed
+            </span>
+
+            <button type="button" onclick="window.print()" class="no-print inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition shadow-sm cursor-pointer" title="Print or Save as PDF">
+                <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                </svg>
+                <span class="hidden md:inline">Print / PDF</span>
+            </button>
+
+            <button type="button" onclick="shareWhatsApp()" class="no-print inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white transition shadow-sm cursor-pointer" title="Send Breakdown via WhatsApp">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                </svg>
+                <span class="hidden sm:inline">WhatsApp</span>
+            </button>
+
+            <button id="copyBtn" type="button" onclick="copyBreakdown()" class="no-print inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white transition shadow-sm cursor-pointer">
+                <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                </svg>
+                <span>Copy</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ============ MAIN ============ -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-2.5 sm:py-3 grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch overflow-y-auto">
+
+        <!-- ---------- LEFT: INPUTS ---------- -->
+        <section class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3.5 sm:p-4 flex flex-col justify-between gap-2.5">
+
+            <!-- 1. Deal Value -->
+            <div class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                    <label for="baseAmountInput" class="text-xs font-bold text-slate-800">1. Agreed Project Deal Value (Excl. GST)</label>
+                    <button type="button" onclick="setDealAmount(35000)" class="no-print text-[11px] font-medium text-slate-400 hover:text-slate-700 transition cursor-pointer">Reset ₹35k</button>
+                </div>
+
+                <div class="relative">
+                    <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-lg font-bold text-slate-400">₹</span>
+                    <input type="number" id="baseAmountInput" value="35000" min="0" step="500" placeholder="0"
+                           class="w-full pl-9 pr-4 py-2 text-xl font-extrabold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 focus:bg-white transition tabular-nums">
+                </div>
+
+                <div class="no-print grid grid-cols-5 gap-1.5">
+                    <button type="button" data-amount="12000" onclick="setDealAmount(12000)" class="preset-btn py-1 px-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200/80 text-slate-700 transition tabular-nums cursor-pointer">₹12k</button>
+                    <button type="button" data-amount="20000" onclick="setDealAmount(20000)" class="preset-btn py-1 px-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200/80 text-slate-700 transition tabular-nums cursor-pointer">₹20k</button>
+                    <button type="button" data-amount="35000" onclick="setDealAmount(35000)" class="preset-btn py-1 px-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200/80 text-slate-700 transition tabular-nums cursor-pointer">₹35k</button>
+                    <button type="button" data-amount="50000" onclick="setDealAmount(50000)" class="preset-btn py-1 px-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200/80 text-slate-700 transition tabular-nums cursor-pointer">₹50k</button>
+                    <button type="button" data-amount="100000" onclick="setDealAmount(100000)" class="preset-btn py-1 px-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200/80 text-slate-700 transition tabular-nums cursor-pointer">₹1L</button>
+                </div>
+            </div>
+
+            <!-- 2. GST -->
+            <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-2.5 flex items-center justify-between gap-2">
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-xs font-bold text-amber-950">2. Statutory Tax (18% GST)</span>
+                        <span class="text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded bg-amber-200/80 text-amber-900">100% Govt. Tax</span>
+                    </div>
+                    <p class="text-[11px] text-amber-800/90 mt-0.5 leading-snug">Billed to client &amp; paid directly to Govt. (₹0 kept by JASUNN)</p>
+                </div>
+                <div class="text-right shrink-0">
+                    <span id="leftGstDisplay" class="text-sm font-extrabold text-amber-900 tabular-nums">+ ₹6,300</span>
+                    <span class="block text-[10px] font-medium text-amber-700">Pass-through</span>
+                </div>
+            </div>
+
+            <!-- 3. Expenses -->
+            <div class="bg-slate-50/90 border border-slate-200/80 rounded-xl p-2.5">
+                <div class="flex items-center justify-between mb-1">
+                    <div>
+                        <label for="expenseInput" class="text-xs font-bold text-slate-800 block">3. Hard Infra &amp; Operational Costs</label>
+                        <span class="text-[10px] text-slate-500">Policy: ₹2k flat up to ₹12.5k deal, else 20% of deal</span>
+                    </div>
+                    <button type="button" id="expenseModeBtn" onclick="toggleExpenseMode()" class="no-print px-2 py-1 rounded-md text-[10px] font-semibold bg-emerald-100 text-emerald-800 hover:bg-emerald-200/70 transition cursor-pointer shrink-0">Auto 20%</button>
+                </div>
+
+                <div class="relative mt-1.5">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400">₹</span>
+                    <input type="number" id="expenseInput" value="7000" min="0" step="500"
+                           class="w-full pl-7 pr-24 py-1.5 text-sm font-bold text-slate-900 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition tabular-nums">
+                    <span id="expensePercentTag" class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-medium text-slate-400 tabular-nums">20% of deal</span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-1.5 mt-2">
+                    <span class="px-2 py-0.5 rounded bg-white border border-slate-200/80 text-[10px] font-medium text-slate-600">Domain &amp; SSL</span>
+                    <span class="px-2 py-0.5 rounded bg-white border border-slate-200/80 text-[10px] font-medium text-slate-600">Cloud Hosting</span>
+                    <span class="px-2 py-0.5 rounded bg-white border border-slate-200/80 text-[10px] font-medium text-slate-600">Server &amp; APIs</span>
+                    <span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200/70 text-[10px] font-semibold text-emerald-700">₹0 Dev Fee Deducted</span>
+                </div>
+            </div>
+
+            <!-- 4. Referral -->
+            <div class="border-t border-slate-100 pt-2">
+                <div class="flex items-center justify-between mb-1.5">
+                    <div>
+                        <span class="text-xs font-bold text-slate-800 block">4. Referral Partner Profit Share</span>
+                        <span class="text-[11px] text-slate-500">Applied to net profit after GST &amp; infra — not the client's bill</span>
+                    </div>
+                    <label class="no-print relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="referralToggle" checked class="sr-only peer">
+                        <div class="w-10 h-[22px] bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-[18px] peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-[18px] after:w-[18px] after:transition-all peer-checked:bg-emerald-600"></div>
+                    </label>
+                </div>
+
+                <div id="referralControls" class="space-y-2 transition-opacity duration-200">
+                    <div class="flex items-center gap-3">
+                        <input type="range" id="referralSlider" min="0" max="100" step="5" value="50"
+                               aria-label="Referral profit share percentage" class="no-print flex-1">
+                        <div class="relative w-20 shrink-0">
+                            <input type="number" id="referralPercentInput" value="50" min="0" max="100"
+                                   class="w-full pl-2.5 pr-6 py-1 text-sm font-bold text-right text-emerald-700 bg-emerald-50/70 border border-emerald-200 rounded-lg focus:outline-none focus:border-emerald-500 tabular-nums">
+                            <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-emerald-600">%</span>
+                        </div>
+                    </div>
+
+                    <div class="no-print grid grid-cols-5 gap-1.5">
+                        <button type="button" data-percent="20" onclick="setReferralPercent(20)" class="share-btn py-1 rounded-md text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">20%</button>
+                        <button type="button" data-percent="30" onclick="setReferralPercent(30)" class="share-btn py-1 rounded-md text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">30%</button>
+                        <button type="button" data-percent="40" onclick="setReferralPercent(40)" class="share-btn py-1 rounded-md text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">40%</button>
+                        <button type="button" data-percent="50" onclick="setReferralPercent(50)" class="share-btn py-1 rounded-md text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">50%</button>
+                        <button type="button" data-percent="60" onclick="setReferralPercent(60)" class="share-btn py-1 rounded-md text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">60%</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Optional statement details -->
+            <div class="border-t border-slate-100 pt-2">
+                <span class="text-xs font-bold text-slate-800 block mb-1">5. Statement Details <span class="text-[10px] font-medium text-slate-400">(optional)</span></span>
+                <div class="grid grid-cols-2 gap-1.5">
+                    <input id="projectNameInput" type="text" placeholder="Project ref (e.g. Sharma Site)"
+                           class="w-full px-2.5 py-1 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-500 transition">
+                    <input id="partnerNameInput" type="text" placeholder="Partner name"
+                           class="w-full px-2.5 py-1 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-500 transition">
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ---------- RIGHT: SETTLEMENT SHEET ---------- -->
+        <section class="lg:col-span-7 flex flex-col justify-between gap-3">
+
+            <!-- Payout Highlights -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 shrink-0">
+                <div id="partnerCard" class="bg-gradient-to-br from-emerald-600 to-emerald-700 text-white rounded-2xl p-3.5 sm:p-4 shadow-sm relative overflow-hidden flex flex-col justify-between">
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="partnerCardTitle" class="text-xs font-bold uppercase tracking-wider text-emerald-100 truncate">Your Payout (Referral Partner)</span>
+                        <span id="partnerShareBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-white/20 text-white shrink-0">50% Share</span>
+                    </div>
+                    <div id="partnerPayoutDisplay" class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-1 tabular-nums">₹14,000</div>
+                    <div id="partnerFormulaPill" class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/15 text-[11px] font-medium text-emerald-50 tabular-nums w-fit">
+                        <span>Math: ₹28,000 × 50% = ₹14,000 · 40.0% of deal</span>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 shadow-sm flex flex-col justify-between">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600 truncate">JASUNN Growth Solutions</span>
+                        <span id="ownerShareBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 shrink-0">50% Share</span>
+                    </div>
+                    <div id="ownerPayoutDisplay" class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-1 tabular-nums">₹14,000</div>
+                    <div id="ownerFormulaPill" class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-[11px] font-medium text-slate-600 tabular-nums w-fit">
+                        <span>Covers full design, coding &amp; client delivery</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ledger -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3.5 sm:p-4 flex-1 flex flex-col justify-between">
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h2 class="text-sm font-extrabold text-slate-900">Audited Deal Calculation Sheet</h2>
+                                <span id="projectBadgeDisplay" class="hidden px-2 py-0.5 rounded bg-slate-100 text-[11px] font-semibold text-slate-700"></span>
+                            </div>
+                            <p class="text-[11px] text-slate-500">Line-by-line verification from client invoice to final profit split</p>
+                        </div>
+                        <span id="expenseWarningBadge" class="hidden px-2.5 py-1 rounded-md text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+                            Expenses exceed deal value
+                        </span>
+                        <span id="auditVerifiedBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            100% Transparent Math
+                        </span>
+                    </div>
+
+                    <div class="divide-y divide-slate-100 text-sm">
+                        <div class="py-1.5 sm:py-2 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="font-semibold text-slate-800">1. Total Client Invoice (incl. 18% GST)</span>
+                                <span id="formulaGross" class="block text-[11px] text-slate-400 tabular-nums">₹35,000 Base Deal + ₹6,300 GST (18%)</span>
+                            </div>
+                            <span id="grossInvoiceDisplay" class="font-bold text-slate-900 tabular-nums shrink-0">₹41,300</span>
+                        </div>
+
+                        <div class="py-1.5 sm:py-2 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="font-semibold text-amber-800">2. Less: Statutory GST (Paid to Govt.)</span>
+                                <span id="formulaGst" class="block text-[11px] text-amber-700/80 tabular-nums">₹35,000 × 18% — Remitted to Govt. (₹0 kept by JASUNN)</span>
+                            </div>
+                            <span id="deductGstDisplay" class="font-bold text-amber-700 tabular-nums shrink-0">- ₹6,300</span>
+                        </div>
+
+                        <div class="py-1.5 sm:py-2 flex items-center justify-between gap-2 bg-slate-50/80 -mx-2 px-2 rounded-lg">
+                            <div>
+                                <span class="font-bold text-slate-800">3. Net Tax-Free Project Revenue</span>
+                                <span id="formulaNetRev" class="block text-[11px] text-slate-500 tabular-nums">₹41,300 Total Billed − ₹6,300 Govt. GST</span>
+                            </div>
+                            <span id="netRevenueDisplay" class="font-extrabold text-slate-900 tabular-nums shrink-0">₹35,000</span>
+                        </div>
+
+                        <div class="py-1.5 sm:py-2 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="font-semibold text-rose-700">4. Less: Direct Infra &amp; Operational Costs</span>
+                                <span id="formulaExpense" class="block text-[11px] text-slate-500 tabular-nums">Domain, Hosting, SSL &amp; Setup • ₹0 Labour Fee</span>
+                            </div>
+                            <span id="deductExpenseDisplay" class="font-bold text-rose-600 tabular-nums shrink-0">- ₹7,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary / bar / guarantee -->
+                <div class="pt-2 border-t-2 border-slate-200/80 mt-1">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">5. Net Distributable Profit Pool (100%)</span>
+                            <span id="formulaNetProfit" class="block text-[11px] text-slate-500 tabular-nums">₹35,000 Net Revenue − ₹7,000 Infra = ₹28,000 Split Pool</span>
+                        </div>
+                        <span id="netProfitDisplay" class="text-xl sm:text-2xl font-extrabold text-emerald-600 tabular-nums">₹28,000</span>
+                    </div>
+
+                    <div>
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden flex gap-0.5">
+                            <div id="barGst" style="width: 15.25%" class="bg-amber-400 h-full transition-all duration-300" title="18% GST (Govt. Tax)"></div>
+                            <div id="barExpense" style="width: 16.95%" class="bg-rose-400 h-full transition-all duration-300" title="Infra & Ops Expenses"></div>
+                            <div id="barPartner" style="width: 33.9%" class="bg-emerald-500 h-full transition-all duration-300" title="Referral Partner Share"></div>
+                            <div id="barOwner" style="width: 33.9%" class="bg-slate-800 h-full transition-all duration-300" title="JASUNN Growth Solutions Share"></div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 mt-1.5 text-[11px] text-slate-600 font-medium">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></span>
+                                <span id="legendGstText">Govt. GST (15.3%)</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-sm bg-rose-400 inline-block"></span>
+                                <span id="legendExpText">Infra Ops (16.9%)</span>
+                            </div>
+                            <div id="legendPartner" class="flex items-center gap-1.5 text-emerald-700 font-semibold">
+                                <span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span>
+                                <span id="legendPartnerText">Partner (33.9%)</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-sm bg-slate-800 inline-block"></span>
+                                <span id="legendOwnerText">JASUNN (33.9%)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Plain-language explainer -->
+                    <details class="no-print mt-2 text-[11px] text-slate-600 bg-slate-50 border border-slate-200/80 rounded-lg px-2.5 py-1.5">
+                        <summary class="cursor-pointer font-semibold text-slate-700 select-none">Why isn't my share 50% of the deal value?</summary>
+                        <p id="whyText" class="mt-1 leading-snug"></p>
+                    </details>
+
+                    <div class="mt-2 bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2 flex items-start gap-2">
+                        <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                        <div>
+                            <p class="text-[11px] text-slate-600 leading-snug">
+                                <strong class="text-slate-800">JASUNN Fair-Play Guarantee:</strong> 18% GST is a strict government pass-through. All development, design, management &amp; client revisions are funded entirely from <strong class="text-slate-800">JASUNN Growth Solutions'</strong> share — never deducted from your profit.
+                            </p>
+                            <p class="text-[10px] text-slate-400 leading-snug mt-1">
+                                Indicative estimate only. Final payout is governed by the signed referral agreement. Commission payouts may be subject to TDS under Section 194H.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="bg-white border-t border-slate-200/80 px-4 sm:px-6 py-1.5 text-[11px] text-slate-500 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2">
+            <span class="font-semibold text-slate-700">JASUNN Growth Solutions</span>
+            <span class="text-slate-300">•</span>
+            <span>Official Partner Profit &amp; Commission Statement</span>
+        </div>
+        <div class="flex items-center gap-2 tabular-nums">
+            <span>Statement Date: <strong id="statementDateDisplay" class="font-semibold text-slate-700"></strong></span>
+            <span class="hidden sm:inline text-slate-300">•</span>
+            <span class="hidden sm:inline">Currency: INR (₹)</span>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-4 right-4 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 opacity-0 translate-y-2 pointer-events-none transition-all duration-200 z-50">
+        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span id="toastMessage">Calculation summary copied to clipboard!</span>
+    </div>
+
+    <!-- ============ APP SCRIPT ============ -->
+    <script>
+        /* ---------- Constants ---------- */
+        const FIXED_GST_RATE      = 0.18;
+        const AUTO_FLAT_THRESHOLD = 12500;
+        const AUTO_FLAT_FEE       = 2000;
+        const AUTO_PERCENT        = 0.20;
+
+        /* ---------- State ---------- */
+        const state = {
+            baseAmount: 35000,
+            expenseAmount: 7000,
+            expenseMode: 'auto',
+            referralPercent: 50,
+            isReferralActive: true,
+            partnerName: '',
+            projectName: ''
+        };
+
+        /* ---------- Refs ---------- */
+        const $ = id => document.getElementById(id);
+        const baseAmountInput      = $('baseAmountInput');
+        const expenseInput         = $('expenseInput');
+        const expenseModeBtn       = $('expenseModeBtn');
+        const referralToggle       = $('referralToggle');
+        const referralSlider       = $('referralSlider');
+        const referralPercentInput = $('referralPercentInput');
+        const referralControls     = $('referralControls');
+        const projectNameInput     = $('projectNameInput');
+        const partnerNameInput     = $('partnerNameInput');
+
+        /* ---------- Helpers ---------- */
+        function formatINR(v) {
+            const n = Math.round(Number(v) || 0);
+            return '₹' + Math.abs(n).toLocaleString('en-IN');
+        }
+        function shareOfGross(value, gross) {
+            return gross > 0 ? (value / gross) * 100 : 0;
+        }
+        function autoExpenseFor(base) {
+            if (base <= 0) return 0;
+            if (base <= AUTO_FLAT_THRESHOLD) return Math.min(AUTO_FLAT_FEE, base);
+            return Math.round(base * AUTO_PERCENT);
+        }
+
+        /* ---------- Core ---------- */
+        function recalculate() {
+            const base      = Math.max(0, Number(state.baseAmount) || 0);
+            const gst       = Math.round(base * FIXED_GST_RATE);
+            const gross     = base + gst;
+            const exp       = Math.max(0, Number(state.expenseAmount) || 0);
+            const rawProfit = base - exp;
+            const netProfit = Math.max(0, rawProfit);
+            const refPct    = state.isReferralActive
+                                ? Math.min(100, Math.max(0, state.referralPercent))
+                                : 0;
+            const partnerShare = Math.round(netProfit * refPct / 100);
+            const ownerShare   = netProfit - partnerShare;
+            const dealPct      = base > 0 ? ((partnerShare / base) * 100).toFixed(1) : '0.0';
+
+            /* Left column */
+            $('leftGstDisplay').textContent = '+ ' + formatINR(gst);
+            $('expensePercentTag').textContent =
+                base > 0 ? Math.round((exp / base) * 100) + '% of deal' : '—';
+
+            /* Payout cards */
+            $('partnerCardTitle').textContent = state.isReferralActive
+                ? 'Your Payout (Referral Partner)'
+                : 'Direct Lead — No Referral';
+            $('partnerShareBadge').textContent = refPct + '% Share';
+            $('ownerShareBadge').textContent   = (100 - refPct) + '% Share';
+            $('partnerPayoutDisplay').textContent = formatINR(partnerShare);
+            $('ownerPayoutDisplay').textContent   = formatINR(ownerShare);
+
+            $('partnerFormulaPill').textContent =
+                'Math: ' + formatINR(netProfit) + ' × ' + refPct + '% = ' +
+                formatINR(partnerShare) + '  ·  ' + dealPct + '% of deal';
+            $('ownerFormulaPill').textContent =
+                'Math: ' + formatINR(netProfit) + ' × ' + (100 - refPct) + '% = ' + formatINR(ownerShare);
+
+            /* Ledger */
+            $('formulaGross').textContent =
+                formatINR(base) + ' Base Deal + ' + formatINR(gst) + ' GST (18%)';
+            $('grossInvoiceDisplay').textContent = formatINR(gross);
+
+            $('formulaGst').textContent =
+                formatINR(base) + ' × 18% — Remitted to Govt. (₹0 kept by JASUNN)';
+            $('deductGstDisplay').textContent = '− ' + formatINR(gst);
+
+            $('formulaNetRev').textContent =
+                formatINR(gross) + ' Total Billed − ' + formatINR(gst) + ' Govt. GST';
+            $('netRevenueDisplay').textContent = formatINR(base);
+
+            $('formulaExpense').textContent =
+                'Domain, Hosting, SSL & Setup (' +
+                (state.expenseMode === 'auto' ? 'auto policy' : 'manual entry') +
+                ') • ₹0 Labour Fee';
+            $('deductExpenseDisplay').textContent = '− ' + formatINR(exp);
+
+            $('netProfitDisplay').textContent = formatINR(netProfit);
+            $('formulaNetProfit').textContent = rawProfit < 0
+                ? formatINR(base) + ' Net Revenue − ' + formatINR(exp) +
+                  ' Infra = ₹0 (deficit ' + formatINR(Math.abs(rawProfit)) + ')'
+                : formatINR(base) + ' Net Revenue − ' + formatINR(exp) +
+                  ' Infra = ' + formatINR(netProfit) + ' Split Pool';
+
+            /* Badges */
+            const overspent = exp > base;
+            $('expenseWarningBadge').classList.toggle('hidden', !overspent);
+            $('auditVerifiedBadge').classList.toggle('hidden', overspent);
+
+            const pn = state.projectName.trim();
+            $('projectBadgeDisplay').textContent = pn ? 'Project: ' + pn : '';
+            $('projectBadgeDisplay').classList.toggle('hidden', !pn);
+
+            /* Bar */
+            $('barGst').style.width      = shareOfGross(gst, gross) + '%';
+            $('barExpense').style.width  = shareOfGross(exp, gross) + '%';
+            $('barPartner').style.width  = shareOfGross(partnerShare, gross) + '%';
+            $('barOwner').style.width    = shareOfGross(ownerShare, gross) + '%';
+
+            $('legendGstText').textContent     = 'Govt. GST (' + shareOfGross(gst, gross).toFixed(1) + '%)';
+            $('legendExpText').textContent     = 'Infra Ops (' + shareOfGross(exp, gross).toFixed(1) + '%)';
+            $('legendPartnerText').textContent = 'Partner (' + shareOfGross(partnerShare, gross).toFixed(1) + '%)';
+            $('legendOwnerText').textContent   = 'JASUNN (' + shareOfGross(ownerShare, gross).toFixed(1) + '%)';
+            $('legendPartner').classList.toggle('opacity-40', !state.isReferralActive);
+
+            /* Explainer */
+            $('whyText').innerHTML =
+                'The client pays <strong>' + formatINR(gross) + '</strong> including <strong>' +
+                formatINR(gst) + ' GST</strong>, which goes straight to the government. Of the <strong>' +
+                formatINR(base) + '</strong> left, <strong>' + formatINR(exp) +
+                '</strong> covers domain, hosting, SSL &amp; setup. That leaves <strong>' +
+                formatINR(netProfit) + ' of actual profit</strong> — and the ' + refPct +
+                '% share is of that.' +
+                (state.isReferralActive && base > 0
+                    ? ' Your payout works out to <strong>' + dealPct + '% of the deal value</strong>.'
+                    : '');
+
+            /* Referral controls */
+            referralControls.classList.toggle('opacity-40', !state.isReferralActive);
+            referralSlider.disabled = !state.isReferralActive;
+            referralPercentInput.disabled = !state.isReferralActive;
+        }
+
+        /* ---------- UI sync ---------- */
+        function syncPresetButtons() {
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                const active = Number(btn.dataset.amount) === state.baseAmount;
+                btn.className = 'preset-btn py-1 px-1.5 rounded-lg text-xs transition tabular-nums cursor-pointer ' +
+                    (active
+                        ? 'font-semibold bg-slate-900 text-white'
+                        : 'font-medium bg-slate-100 hover:bg-slate-200/80 text-slate-700');
+            });
+        }
+        function syncShareButtons() {
+            document.querySelectorAll('.share-btn').forEach(btn => {
+                const active = Number(btn.dataset.percent) === state.referralPercent;
+                btn.className = 'share-btn py-1 rounded-md text-xs transition cursor-pointer ' +
+                    (active
+                        ? 'font-semibold bg-emerald-600 text-white'
+                        : 'font-medium bg-slate-100 hover:bg-slate-200 text-slate-700');
+            });
+        }
+        function updateExpenseModeButton() {
+            const auto = state.expenseMode === 'auto';
+            expenseModeBtn.textContent = auto ? 'Auto 20%' : 'Manual';
+            expenseModeBtn.className = 'no-print px-2 py-1 rounded-md text-[10px] font-semibold transition cursor-pointer shrink-0 ' +
+                (auto
+                    ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200/70'
+                    : 'bg-amber-100 text-amber-800 hover:bg-amber-200/70');
+        }
+
+        /* ---------- Public setters ---------- */
+        function setDealAmount(amount) {
+            state.baseAmount = Math.max(0, Number(amount) || 0);
+            baseAmountInput.value = state.baseAmount;
+            if (state.expenseMode === 'auto') {
+                state.expenseAmount = autoExpenseFor(state.baseAmount);
+                expenseInput.value = state.expenseAmount;
+            }
+            syncPresetButtons();
+            recalculate();
+        }
+        function setReferralPercent(pct) {
+            state.referralPercent = Math.min(100, Math.max(0, Number(pct) || 0));
+            referralSlider.value = state.referralPercent;
+            referralPercentInput.value = state.referralPercent;
+            syncShareButtons();
+            recalculate();
+        }
+        function toggleExpenseMode() {
+            if (state.expenseMode === 'auto') {
+                state.expenseMode = 'manual';
+            } else {
+                state.expenseMode = 'auto';
+                state.expenseAmount = autoExpenseFor(state.baseAmount);
+                expenseInput.value = state.expenseAmount;
+            }
+            updateExpenseModeButton();
+            recalculate();
+        }
+
+        /* ---------- Listeners ---------- */
+        baseAmountInput.addEventListener('input', e => {
+            state.baseAmount = Math.max(0, Number(e.target.value) || 0);
+            if (state.expenseMode === 'auto') {
+                state.expenseAmount = autoExpenseFor(state.baseAmount);
+                expenseInput.value = state.expenseAmount;
+            }
+            syncPresetButtons();
+            recalculate();
+        });
+
+        expenseInput.addEventListener('input', e => {
+            state.expenseAmount = Math.max(0, Number(e.target.value) || 0);
+            if (state.expenseMode === 'auto') {
+                state.expenseMode = 'manual';
+                updateExpenseModeButton();
+            }
+            recalculate();
+        });
+
+        referralSlider.addEventListener('input', e => setReferralPercent(e.target.value));
+
+        referralPercentInput.addEventListener('input', e => {
+            let v = parseFloat(e.target.value);
+            if (isNaN(v)) v = 0;
+            v = Math.min(100, Math.max(0, v));
+            state.referralPercent = v;
+            referralSlider.value = v;
+            syncShareButtons();
+            recalculate();
+        });
+
+        referralToggle.addEventListener('change', e => {
+            state.isReferralActive = e.target.checked;
+            recalculate();
+        });
+
+        projectNameInput.addEventListener('input', e => {
+            state.projectName = e.target.value;
+            recalculate();
+        });
+        partnerNameInput.addEventListener('input', e => {
+            state.partnerName = e.target.value;
+        });
+
+        baseAmountInput.addEventListener('blur', () => {
+            baseAmountInput.value = Math.max(0, Number(state.baseAmount) || 0);
+        });
+        expenseInput.addEventListener('blur', () => {
+            expenseInput.value = Math.max(0, Number(state.expenseAmount) || 0);
+        });
+        referralPercentInput.addEventListener('blur', () => {
+            referralPercentInput.value = Math.min(100, Math.max(0, Number(state.referralPercent) || 0));
+        });
+
+        /* ---------- Statement ---------- */
+        function buildSummaryText() {
+            const base = Math.max(0, Number(state.baseAmount) || 0);
+            const gst  = Math.round(base * FIXED_GST_RATE);
+            const gross = base + gst;
+            const exp  = Math.max(0, Number(state.expenseAmount) || 0);
+            const profit = Math.max(0, base - exp);
+            const refPct = state.isReferralActive ? state.referralPercent : 0;
+            const partnerShare = Math.round(profit * (refPct / 100));
+            const ownerShare = profit - partnerShare;
+            const dealPct = base > 0 ? ((partnerShare / base) * 100).toFixed(1) : '0.0';
+
+            const partnerLabel = state.partnerName.trim() ? ` (${state.partnerName.trim()})` : '';
+            const projectLine  = state.projectName.trim() ? `Project Ref: ${state.projectName.trim()}\n` : '';
+            const dateStr = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+
+            return [
+                `*JASUNN GROWTH SOLUTIONS*`,
+                `Official Partner Profit & Commission Statement`,
+                `Prepared by: Harshdeep | Date: ${dateStr}`,
+                `------------------------------------------`,
+                `${projectLine}1. Total Client Invoice: ${formatINR(gross)} (${formatINR(base)} + 18% GST)`,
+                `2. Less Govt. GST (18%): -${formatINR(gst)} (paid 100% to Tax Dept.)`,
+                `3. Net Project Revenue: ${formatINR(base)}`,
+                `4. Less Direct Infra Costs: -${formatINR(exp)} (domain, hosting, setup)`,
+                `------------------------------------------`,
+                `5. *Net Distributable Profit: ${formatINR(profit)}*`,
+                state.isReferralActive
+                    ? `✅ *Your Share${partnerLabel} (${refPct}% of net profit): ${formatINR(partnerShare)}*`
+                    : `✅ Referral Partner Share: ₹0 (direct lead)`,
+                `   ↳ that's ${dealPct}% of the ${formatINR(base)} deal value`,
+                `🏢 JASUNN Growth Solutions (${100 - refPct}%): ${formatINR(ownerShare)}`,
+                `------------------------------------------`,
+                `_Note: your % applies to net profit after GST & infra costs — not to the total client bill. Zero development or agency labour fees were deducted from the pool._`
+            ].join('\n');
+        }
+
+        /* ---------- Share / copy ---------- */
+        function shareWhatsApp() {
+            const text = encodeURIComponent(buildSummaryText());
+            window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function copyBreakdown() {
+            const text = buildSummaryText();
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text)
+                    .then(() => showToast('Calculation summary copied to clipboard!'))
+                    .catch(() => legacyCopy(text));
+            } else {
+                legacyCopy(text);
+            }
+        }
+        function legacyCopy(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('Calculation summary copied to clipboard!');
+            } catch (err) {
+                showToast('Unable to copy automatically.');
+            }
+            document.body.removeChild(ta);
+        }
+
+        /* ---------- Toast ---------- */
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = $('toast');
+            $('toastMessage').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => toast.classList.add('opacity-0', 'translate-y-2'), 2500);
+        }
+
+        /* ---------- Init ---------- */
+        window.addEventListener('DOMContentLoaded', () => {
+            const dateEl = $('statementDateDisplay');
+            if (dateEl) {
+                dateEl.textContent = new Date().toLocaleDateString('en-IN', {
+                    day: '2-digit', month: 'short', year: 'numeric'
+                });
+            }
+            state.expenseAmount = autoExpenseFor(state.baseAmount);
+            expenseInput.value = state.expenseAmount;
+            updateExpenseModeButton();
+            syncPresetButtons();
+            syncShareButtons();
+            recalculate();
+        });
+    </script>
+</body>
+</html>
